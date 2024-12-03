@@ -21,8 +21,8 @@ The app uses **Firestore**, a NoSQL cloud database, to store and manage user dat
 ### **Storage Integration**
 - **Firebase Storage** is used to manage images associated with saved places.
 - Images are stored under the folder `travel-images`, and their URLs are linked in Firestore documents.
-![IMG-20241203-WA0005](https://github.com/user-attachments/assets/cd45903b-14fe-4ad6-b936-9f9a881b4011)
 
+![IMG-20241203-WA0010](https://github.com/user-attachments/assets/2d65a6e6-5ce0-4687-82c5-7ca9eb6e12fd)
 
 
 
