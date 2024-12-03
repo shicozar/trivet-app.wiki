@@ -78,8 +78,3 @@ The integration of Google Analytics provides valuable insights into app performa
 
 ---
 
-## **3. Future Work**
-
-- Integrate BigQuery for advanced analytics and custom reporting.
-- Use Google Data Studio to create interactive dashboards for stakeholders.
-- Conduct A/B testing to validate optimizations and track user behavior changes.
