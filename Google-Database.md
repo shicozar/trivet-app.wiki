@@ -1,46 +1,44 @@
-# Google Database Setup
+# **Firestore Database Setup and Usage**
 
-## Part 1: Database Setup and Structure
+## **Part 1: Database Setup and Structure**
 
-For the **TravelIt** app, we have chosen **Google Firestore** as our database solution. Firestore is a NoSQL database that allows for flexible, scalable storage, and real-time synchronization. We use Firestore to store user data, image analysis results, and travel recommendations.
+### **Chosen Database**
+The app uses **Firestore**, a NoSQL cloud database, to store and manage user data efficiently.
 
-### Database Structure:
-The database is structured into the following collections:
+### **Data Structure**
+#### **Collections:**
+1. **savedPlaces**
+   - **Fields:**
+     - `address`: Full address of the saved place (e.g., "Old Hillary Rd, Hayward, CA 94542, United States").
+     - `imageUrl`: URL of the image stored in Firebase Storage.
+     - `name`: Name of the saved place (e.g., "East Bay Monument").
+     - `placeId`: Unique identifier for the place.
+     - `savedAt`: Timestamp when the place was saved.
+     - `userId`: ID of the user who saved the place.
 
-- **Users**: Stores user-specific information such as their user ID, name, and profile details.
-  - Example document:
-    - userID: string
-    - name: string
-    - email: string
+2. **users** (not explicitly shown in screenshots but used for managing user information).
 
-- **ImageAnalysis**: Stores the results of images uploaded by users, including detected objects, landmarks, and scenes.
-  - Example document:
-    - imageID: string
-    - userID: reference to user
-    - analysisResult: array of detected labels
+### **Storage Integration**
+- **Firebase Storage** is used to manage images associated with saved places.
+- Images are stored under the folder `travel-images`, and their URLs are linked in Firestore documents.
+![IMG-20241203-WA0005](https://github.com/user-attachments/assets/cd45903b-14fe-4ad6-b936-9f9a881b4011)
 
-- **TravelRecommendations**: Stores travel suggestions generated based on the analysis of images.
-  - Example document:
-    - recommendationID: string
-    - userID: reference to user
-    - recommendations: array of places (name, description, etc.)
 
-- **SavedDestinations**: Stores user-selected destinations for future reference.
-  - Example document:
-    - userID: reference to user
-    - destinationID: string
-    - destinationName: string
 
-## Part 2: Data Management (Add, Update, Remove)
 
-### Adding Data:
-Data is added to Firestore when users upload images or make travel recommendations. For instance, when an image is uploaded, the analysis result from the **Google Vision API** is stored in the **ImageAnalysis** collection.
+---
 
-Example query for adding image analysis data:
+## **Part 2: Data Operations and Queries**
 
-```javascript
-const imageRef = db.collection("ImageAnalysis").doc(imageID);
-imageRef.set({
-  userID: userRef,
-  analysisResult: labelsDetectedByVisionAPI,
-});
+### **1. Adding Data**
+When a user saves a new place in the app:
+- A new document is added to the `savedPlaces` collection.
+- Example query:
+  ```javascript
+  db.collection("savedPlaces").add({
+      address: "Old Hillary Rd, Hayward, CA 94542, United States",
+      imageUrl: "https://firebasestorage.googleapis.com/v0/b/travel-app...",
+      name: "East Bay Monument",
+      savedAt: new Date().toISOString(),
+      userId: "KfxBMwb8vWXXlbu8QQyHKYUnX7p1"
+  });
