@@ -31,5 +31,4 @@ The app allows users to upload images, view travel recommendations, save their f
 
 ## Navigation Links
 
-- [Go to the GitHub Repository](#)  
-  *(Replace with your actual GitHub repository link)*
+https://github.com/shicozar/trivet-app
