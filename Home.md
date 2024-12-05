@@ -32,7 +32,7 @@ Welcome to the documentation for the **TravelIt** app! Below is an organized ind
 
 ## Description
 
-The **TravelIt** app is designed to provide personalized travel recommendations based on user-uploaded images. By integrating **Google Vision API** and **Gemini LLM**, the app analyzes user photos to detect objects, landmarks, and scenes. Based on these results, it suggests travel destinations that match the user's interests and preferences.
+The **TravelIt** app is designed to provide personalized travel recommendations based on user-uploaded images. By integrating **Google Vision API** and **Google Place API**, the app analyzes user photos to detect objects, landmarks, and scenes. Based on these results, it suggests travel destinations that match the user's interests and preferences.
 
 The app allows users to upload images, view travel recommendations, save their favorite destinations, and get information about places they might enjoy visiting. The application integrates Firebase for storing user data and image results, ensuring a smooth experience for users to revisit their suggestions and profile information.
 
